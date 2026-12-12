@@ -8,6 +8,7 @@ Categoria "Starter" nell'inserimento blocchi. I blocchi sono nel plugin **Starte
 |---|---|
 | `intestazione-pagina` | occhiello, titolo (H1; `<em>` per il corsivo colorato), testo, **posizione_testo** (`sotto` default / `destra`) |
 | `hero-media` (Hero con foto e video) | occhiello, titolo, testo, cta_primaria, cta_secondaria, clienti (foto), clienti_testo, foto, etichetta_foto + colore, video, copertina_video, etichetta_video + colore |
+| `hero-slideshow` | immagini (1–6), titolo (H1) + `titolo_tag`, testo, durata (secondi, 0 = non cambia), zoom, navigazione (frecce e barrette), fuoco_y (punto focale verticale %). Foto a tutta altezza con dissolvenza e zoom lento; testo in basso a sinistra, frecce a destra. Senza pulsanti né video (per quelli `hero-slider`). Helper in `inc/block-helpers.php` (`starter_slideshow_*`), JS `initHeroSlideshow()`, CSS `.hero-slideshow*` con variabili `--hss-edge`, `--hss-filter`, `--hss-bg` |
 | `hero-split` | occhiello, titolo, testo, cta_primaria, cta_secondaria, foto, lato_foto |
 | `hero-slider` | immagini (1–6, **foto o video**: un solo elemento = nessuna animazione, un video singolo gira in ciclo), occhiello, titolo, testo, link, **link_2** (secondo pulsante facoltativo), durata |
 | `hero-video` | video (mp4/webm), copertina, occhiello, titolo, testo, link, **link_2** |
@@ -41,6 +42,8 @@ Categoria "Starter" nell'inserimento blocchi. I blocchi sono nel plugin **Starte
 - **`sezione-affiancata`**: il titolo lo scrive l'utente come blocco Intestazione di Gutenberg, quindi l'occhiello è un semplice `<p class="eyebrow">` e l'H2 resta quello scritto a mano.
 - **Una sola H1 per pagina.** Un blocco che può comparire in mezzo alla pagina (hero-video) non usa H1.
 - **Occhiello e titolo vicini**: nessuno spazio in mezzo (come nell'intestazione di pagina). Dentro `.section-head__text` la regola è `.eyebrow + h2/h3 { margin-top: -14px }` per annullare il `gap`.
+
+L'elenco completo dei blocchi con la descrizione e i nomi dei campi è anche su GitHub: `BLOCCHI.md` nel repository StarterBlocksWP (si rigenera dai file `block.json` e `fields.json`).
 
 ## Creare un nuovo blocco
 

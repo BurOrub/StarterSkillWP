@@ -45,6 +45,8 @@ Schede: **Layout**, **Titolo**, **Categorie**, **Filtri**, **Animazioni**, **Ava
 
 ### Movimento con GSAP (solo dove serve)
 
+**Caricamento (da 1.0.7):** le tre librerie non sono script in coda ma le inietta un piccolo caricatore in pagina (`starter_portfolio_motion_assets()` in `inc/portfolio.php`, `#starter-motion-loader`): partono a pagina caricata in un momento libero (`requestIdleCallback`), prima se la persona scorre o tocca la pagina o se un blocco è a meno di uno schermo di distanza. `portfolio-motion.js` può quindi arrivare dopo l'evento `load` (fa subito il refresh di ScrollTrigger). Non rimettere `wp_enqueue_script` per GSAP.
+
 `JS/portfolio-motion.js` (+ `JS/vendor/gsap.min.js` e `JS/vendor/ScrollTrigger.min.js`, versioni in `JS/vendor/vendor.json`) si carica **solo** nelle pagine con slider o carosello animato/pagina: lo chiede `render.php` con `starter_portfolio_motion_assets()` (non nell'anteprima dell'editor). Gli script sono in `defer` (`inc/performance.php`). Regole imparate:
 - **Mai `scroll-snap` CSS sulla pagina**: con lo scroll fluido (Lenis, `window.starterLenis`) la pagina scatta e rimbalza. Il posizionamento si fa con ScrollTrigger (`snap` dentro il pin) oppure con `starterLenis.scrollTo()` (riposizionamento all'80% prima del pin: lo `snap` di ScrollTrigger rimbalza con Lenis). Parte solo dopo un'azione dell'utente (rotella, touch, tasti), mai al caricamento.
 - **Mai animare `filter` con GSAP partendo da `none`** (parte da nero): per scurire si anima l'opacità di un velo (`.project-panel__shade`, `.project-fslide__shade`).

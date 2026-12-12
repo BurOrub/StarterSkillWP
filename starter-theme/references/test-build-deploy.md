@@ -60,7 +60,22 @@ Cose che l'editor non ha e che il tema deve portare: i CSS di shop (`add_editor_
 4. **Database**: costruire in locale un SQL (tabelle dei contenuti sostituite per intero, opzioni aggiunte/aggiornate) con sostituzione degli indirizzi e dei percorsi che rispetta i dati serializzati; **provarlo prima** su un database di prova ripristinato dal backup online (adattando le collation); poi eseguirlo online. **Si preservano**: utenti, `siteurl`/`home`, `active_plugins` (online + plugin nuovi), opzioni di Yoast/CookieYes/Hostinger/Jetpack, cron, ruoli, ordini e sessioni. Dopo: cancellare `rewrite_rules`.
 5. **Controlli**: stato/titolo/H1 di ogni pagina, progetto, immobile, prodotto e articolo (locale vs online), immagini raggiungibili, console senza errori, animazioni nel browser, cartella principale senza script o zip. Il CDN risponde spesso 307 verso lo stesso indirizzo prima del 200 (normale); subito dopo l'importazione il sito è lento per qualche minuto.
 
+### Caricare solo i file cambiati (metodo più sicuro dell'elenco a memoria)
+
+1. Prima `npm run build` nel tema e `sh build.sh` nel plugin: `CSS/dist` e `JS/dist` (ignorati da git) vanno caricati.
+2. Caricare uno script PHP temporaneo (chiave casuale nel nome e nel controllo) che stampa `md5  percorso` di tutti i file di tema, figlio e plugin Starter; confrontare con gli hash locali (escludendo `docs/FILE-DA-NON-CARICARE.md`) → elenco dei file nuovi e modificati. È così che si scopre cosa c'è davvero online.
+3. Zip dei soli file diversi; script di estrazione che prima fa il **backup** dei file che sostituisce (in `uploads/`, scaricarlo e cancellarlo dopo), poi estrae e fa `opcache_reset()`.
+4. Rifare il confronto degli hash: zero differenze. Poi pagine principali (200, nessun "Fatal error/Warning" nell'HTML). Cancellare script e zip e controllare che rispondano 404.
+5. GitHub: commit, `git tag vX.Y.Z` (uguale a `Version:`), `git push origin main vX.Y.Z`; la Release con gli zip compare dopo qualche minuto.
+
+### Prova di compatibilità con le ultime versioni di WordPress/WooCommerce
+
+Installazione pulita fuori da Local (MariaDB/MySQL e PHP di Local, `php -S`, WP-CLI): `wp core download --version=X`, `wp plugin install woocommerce contact-form-7 flamingo --activate`, tema e plugin Starter copiati, `WP_DEBUG` + `WP_DEBUG_LOG` accesi; poi `tools/smoke-test.js`, pagine principali, Personalizza, editor con i blocchi, e `wp-content/debug.log` senza avvisi del tema. Se tutto passa, alzare `starter_compat_tested()`.
+
 ## Dopo una modifica: checklist veloce
+
+- [ ] **Niente ACF**: nel tema e nei plugin Starter non si chiamano `get_field`, `update_field` o `acf_*` (il plugin ACF non c'è); i campi si leggono con `starter_field()`/`starter_bf()` e si scrivono con `update_post_meta( $id, 'nome', $valore )` + `update_post_meta( $id, '_nome', 'field_chiave' )`. Un `update_field` rimasto nei contenuti di prova dà un errore fatale.
+- [ ] Con `WP_DEBUG` acceso il file `debug.log` non deve avere avvisi del tema (es. `imagedestroy()` deprecata dal PHP 8.5, tema senza `comments.php`).
 
 - [ ] `php -l` sui file PHP toccati (o su tutto il tema), `npm run build`, `node tools/smoke-test.js https://sito.local`
 - [ ] Transizioni e caricamento (se toccati): prova automatica con Chrome via CDP su tutte le pagine dell'elenco, sui correlati (aprendo il progetto direttamente e arrivandoci da un'animazione), sulle combinazioni del caricamento e a 390px; errori JS/console e richieste 404 per ogni pagina chiave
@@ -72,7 +87,7 @@ Cose che l'editor non ha e che il tema deve portare: i CSS di shop (`add_editor_
 
 ## Prestazioni (inc/performance.php) e come verificarle
 
-Il tema comprime e velocizza da solo; le opzioni sono in **Personalizza → Opzioni → Prestazioni** (`starter_perf_htaccess`, `starter_perf_preload_hero`, `starter_perf_cf7_lazy`, `starter_perf_no_migrate`, tutte `true` di base).
+Il tema comprime e velocizza da solo (Contact Form 7 con il solo modulo del footer si carica quando il footer sta per comparire: `starter_cf7_footer_only()` in `inc/performance.php`; per misurare: `npx lighthouse@12 URL --only-categories=performance`, dal 2 novembre 2026 home ~84-87, pagine normali ~92 in mobile); le opzioni sono in **Personalizza → Opzioni → Prestazioni** (`starter_perf_htaccess`, `starter_perf_preload_hero`, `starter_perf_cf7_lazy`, `starter_perf_no_migrate`, tutte `true` di base).
 
 - **Immagini**: WebP (qualità 80) per le misure ridotte **e per l'originale caricato** (`wp_handle_upload`); restano nel formato originale favicon, logo email WooCommerce, file con `email`/`nowebp` nel nome (`starter_keep_original_format()`). Le esistenti: *Media → Ottimizza immagini* o `wp starter media avif|webp`. Accanto a ogni file c'è l'`.avif` (`inc/media-modern.php`, qualità `starter_perf_avif_quality`), servito con `<picture>` dai filtri `wp_get_attachment_image`/`the_content`; `.avif` creato da `wp_update_attachment_metadata`, cancellato da `wp_delete_file`. Video: `.webm` con lo stesso nome dell'mp4 (`starter_video_sources()`). Favicon: PNG/ICO generati da `starter_generate_icons()` in `uploads/starter-icons`. Bundle e HTML minify: opzioni `starter_perf_bundle`/`starter_perf_minify_html` (spente di base), prova con `?starter-raw=1`.
 - **Script**: `defer` su script del tema, gsap, lenis, animations (filtro `script_loader_tag`); (CSS/immobili.css e JS/immobili.js sono file a sé del modulo Immobili, compilati in dist da `npm run build` e caricati solo dove servono; gsap e lenis sono locali in `JS/vendor/`, aggiornarli con `npm run vendor`, che legge `JS/vendor/vendor.json`); `preconnect` ai servizi esterni davvero usati (`wp_resource_hints`).

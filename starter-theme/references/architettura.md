@@ -34,7 +34,19 @@ starter-theme/
 │   ├── breadcrumbs.php       Briciole (Yoast se presente), stile inline o barra
 │   ├── customizer-extra.php  Opzioni Header/Generale/Shop/Blog/Footer 4
 │   ├── cf7.php               Contact Form 7: honeypot + campi nascosti pagina/pagina-url per Flamingo
-│   ├── cookieyes.php         CookieYes in italiano
+│   ├── cookieyes.php         CookieYes in italiano + adattamento al sito (colori, categorie, cookie)
+│   ├── password-gate.php     Protezione del sito con una password (Opzioni → Generale)
+│   ├── turnstile.php         Cloudflare Turnstile: chiavi uniche (theme mod `starter_turnstile_sitekey`/`_secret`), copia in Contact Form 7, importazione una tantum da CF7, protezione di wp-login.php (accesso, registrazione, password dimenticata)
+│   ├── checkout-turnstile.php  Turnstile sugli ordini WooCommerce (opzione `starter_turnstile_orders`, con JS/checkout-turnstile.js)
+│   ├── folder-fix.php        Avviso + pulsante "Correggi il nome" se il tema padre sta in una cartella che non si chiama `starter-theme` (zip "Download ZIP" di GitHub)
+│   ├── updater.php           Aggiornamenti del tema da GitHub (ultima Release: tag = versione, zip allegato); funziona anche con il figlio attivo
+│   ├── compatibility.php     Versioni di WordPress e WooCommerce provate (`starter_compat_tested()`): avviso se il sito ne ha di più nuove, controllo in Salute del sito
+│   ├── wpml.php              Aiuti per WPML/WooCommerce Multilingual (inerti senza WPML)
+│   ├── custom-code.php       Codici e script (head, inizio body, fine body)
+│   ├── fonts-local.php       Google Fonts scaricati e serviti in locale (uploads/starter-fonts)
+│   ├── topbar.php            Barra annunci con testi che scorrono
+│   ├── plugins-required.php  Installa plugin richiesti/consigliati (TGM Plugin Activation in inc/tgmpa/)
+│   ├── legal/                Modelli di Privacy e Cookie policy (privacy-policy.html, cookie-policy.html)
 │   ├── duplicate.php         Voce "Clona" negli elenchi di pagine, articoli e CPT (bozza identica, senza plugin)
 │   ├── demo-content.php      Strumenti → Contenuti di prova
 │   ├── starter-pages.php     Generatore delle pagine standard + moduli CF7 (Contatti, Newsletter)
