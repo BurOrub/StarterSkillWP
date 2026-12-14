@@ -5,9 +5,10 @@ Plugin facoltativo (`wp-content/plugins/starter-lingue`, repository `BurOrub/Sta
 ## Come funziona
 
 - **Un solo originale, un solo ID.** La traduzione di pagina, articolo, progetto, immobile o prodotto è un post nascosto di tipo `starter_tr`, collegato dalla tabella `{prefisso}starter_lingue`. Non cercare "la pagina inglese" tra le pagine: non c'è. Indirizzi: `/en/…`, `/de/…`.
-- **Testi sparsi** (menu, header, footer, moduli, categorie, negozio, banner dei cookie, immagini): opzione `starter_lingue_testi_{lingua}`, si traducono in *Aspetto → Testi tradotti*.
+- **Testi sparsi** (menu, header, footer, moduli, categorie, negozio, banner dei cookie): opzione `starter_lingue_testi_{lingua}`, si traducono in *Aspetto → Testi tradotti*.
+- **Immagini** (testo alternativo, titolo, didascalia, descrizione): solo dalla Libreria media, salvate nei meta dell'allegato; restano nel file CSV. In fondo a *Testi tradotti* c'è l'elenco di quelle da tradurre, con il link alla scheda dell'immagine.
 - **Impostazioni**: opzione `starter_lingue`, in *Personalizza → Opzioni → Traduzioni* (lingue, dove porta il selettore, lingua del browser alla prima visita).
-- **Esporta / importa**: file Excel da *Testi tradotti*; la prima riga e la prima colonna (nascosta) servono all'importazione.
+- **Esporta / importa**: file CSV da *Personalizza → Opzioni → Traduzioni* (`inc/csv.php`: UTF-8 con BOM, separatore `;`, in lettura anche `,` e tabulazione). La prima riga e l'ultima colonna (codici) servono all'importazione; un file non UTF-8 viene rifiutato.
 
 ## Lingue
 
