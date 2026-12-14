@@ -17,6 +17,7 @@ The skill loads by itself whenever you work on a project based on the theme, or 
 | `references/regole-e-css.md` | Style rules (fonts, colors, animations, responsive) and CSS pitfalls already met |
 | `references/contenuti-shop-form.md` | Sample pages, menus, WooCommerce, Contact Form 7, Flamingo, CookieYes |
 | `references/portfolio.md` | Portfolio module: project page, related projects, projects list block, page transitions and loading, Clone, Starter Live |
+| `references/lingue.md` | Multilingual sites with the Starter Lingue plugin: how translations are stored, languages, right-to-left Arabic, hreflang |
 | `references/test-build-deploy.md` | Build, local testing, editor check, going online and syncing |
 
 ## Installation
@@ -35,7 +36,7 @@ Download the zip of the new release and replace the `starter-theme/` folder.
 
 - [StarterThemeWP](https://github.com/BurOrub/StarterThemeWP): the theme
 - [StarterChildWP](https://github.com/BurOrub/StarterChildWP): the child theme
-- [StarterLiveWP](https://github.com/BurOrub/StarterLiveWP) and [StarterSecurityWP](https://github.com/BurOrub/StarterSecurityWP): the plugins
+- [StarterLiveWP](https://github.com/BurOrub/StarterLiveWP), [StarterSecurityWP](https://github.com/BurOrub/StarterSecurityWP) and [StarterLingueWP](https://github.com/BurOrub/StarterLingueWP) (multilingual sites): the plugins
 
 ## Publishing a version (maintainers)
 
@@ -60,6 +61,7 @@ La skill si carica da sola quando lavori su un progetto basato sul tema, o nomin
 | `references/regole-e-css.md` | Regole di stile (font, colori, animazioni, responsive), trappole CSS già incontrate |
 | `references/contenuti-shop-form.md` | Pagine di esempio, menu, WooCommerce, Contact Form 7, Flamingo, CookieYes |
 | `references/portfolio.md` | Modulo Portfolio: scheda progetto, correlati, blocco Elenco progetti, transizioni e caricamento, Clona, Starter Live |
+| `references/lingue.md` | Siti in più lingue con il plugin Starter Lingue: come salva le traduzioni, lingue, arabo da destra a sinistra, hreflang |
 | `references/test-build-deploy.md` | Build, test in locale, controllo dell'editor, messa online e sincronizzazione |
 
 ### Installazione
@@ -78,7 +80,7 @@ Scarica lo zip della nuova release e sostituisci la cartella `starter-theme/`.
 
 - [StarterThemeWP](https://github.com/BurOrub/StarterThemeWP): il tema
 - [StarterChildWP](https://github.com/BurOrub/StarterChildWP): il tema figlio
-- [StarterLiveWP](https://github.com/BurOrub/StarterLiveWP) e [StarterSecurityWP](https://github.com/BurOrub/StarterSecurityWP): i plugin
+- [StarterLiveWP](https://github.com/BurOrub/StarterLiveWP), [StarterSecurityWP](https://github.com/BurOrub/StarterSecurityWP) e [StarterLingueWP](https://github.com/BurOrub/StarterLingueWP) (siti in più lingue): i plugin
 
 ### Pubblicare una versione (per chi mantiene il progetto)
 

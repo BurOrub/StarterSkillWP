@@ -1,6 +1,6 @@
 ---
 name: starter-theme
-description: Lavorare sul tema WordPress classico "Starter Theme" (prefisso starter_, text domain slug-theme): modificare CSS/PHP/JS, creare o cambiare blocchi (plugin Starter Blocks, in React), opzioni del Customizer, header/footer/blog/shop WooCommerce, pagine di esempio, moduli Contact Form 7, build, test e messa online. Usala ogni volta che si apre un progetto basato su questo tema, e all'inizio di un nuovo sito (intervista e configurazione), quando si nominano Starter Theme, starter.css, template-parts, inc/starter-pages.php, "Opzioni" del tema o blocchi come hero-slider, hero-video, sezione-voci, testo-affiancato, oppure il Portfolio (progetti, transizioni tra pagine, preloader, Altri progetti, Clona).
+description: Lavorare sul tema WordPress classico "Starter Theme" (prefisso starter_, text domain slug-theme): modificare CSS/PHP/JS, creare o cambiare blocchi (plugin Starter Blocks, in React), opzioni del Customizer, header/footer/blog/shop WooCommerce, pagine di esempio, moduli Contact Form 7, build, test e messa online. Usala ogni volta che si apre un progetto basato su questo tema, e all'inizio di un nuovo sito (intervista e configurazione), quando si nominano Starter Theme, starter.css, template-parts, inc/starter-pages.php, "Opzioni" del tema o blocchi come hero-slider, hero-video, sezione-voci, testo-affiancato, oppure il Portfolio (progetti, transizioni tra pagine, preloader, Altri progetti, Clona) o un sito in più lingue (plugin Starter Lingue, traduzioni, hreflang, arabo).
 ---
 
 # Starter Theme: come lavorarci
@@ -18,6 +18,7 @@ Questa skill dice **come è fatto**, **dove si lavora** e **le regole da non rom
 | `references/regole-e-css.md` | Regole di stile (font, colori, animazioni, responsive), trappole CSS già incontrate |
 | `references/contenuti-shop-form.md` | Pagine di esempio, menu, WooCommerce, Contact Form 7, Flamingo, CookieYes |
 | `references/nuovo-progetto.md` | **Nuovo sito**: intervista (style guide, domande a gruppi) e configurazione delle opzioni con `scripts/applica-profilo.php` |
+| `references/lingue.md` | **Sito in più lingue** con il plugin Starter Lingue: come salva le traduzioni, lingue disponibili, arabo da destra a sinistra, hreflang |
 | `references/test-build-deploy.md` | Build, test in locale, controllo dell'editor, messa online e sincronizzazione |
 
 ## Quando l'utente inizia un progetto nuovo
