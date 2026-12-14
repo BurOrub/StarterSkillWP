@@ -8,7 +8,7 @@ Plugin facoltativo (`wp-content/plugins/starter-lingue`, repository `BurOrub/Sta
 - **Testi sparsi** (menu, header, footer, moduli, categorie, negozio, banner dei cookie): opzione `starter_lingue_testi_{lingua}`, si traducono in *Aspetto → Testi tradotti*.
 - **Immagini** (testo alternativo, titolo, didascalia, descrizione): solo dalla Libreria media, salvate nei meta dell'allegato; restano nel file CSV. In fondo a *Testi tradotti* c'è l'elenco di quelle da tradurre, con il link alla scheda dell'immagine.
 - **Impostazioni**: opzione `starter_lingue`, in *Personalizza → Opzioni → Traduzioni* (lingue, dove porta il selettore, lingua del browser alla prima visita).
-- **Esporta / importa**: file CSV da *Personalizza → Opzioni → Traduzioni* (`inc/csv.php`: UTF-8 con BOM, separatore `;`, in lettura anche `,` e tabulazione). La prima riga e l'ultima colonna (codici) servono all'importazione; un file non UTF-8 viene rifiutato.
+- **Esporta / importa**: file CSV da *Personalizza → Opzioni → Traduzioni* (`inc/csv.php`: UTF-8 con BOM, separatore `;`, in lettura anche `,` e tabulazione). Una colonna per lingua (una o tutte insieme), slug e meta di Yoast compresi; le pagine mancanti nascono in bozza. Con Yoast attivo la riga *Meta description* c'è anche se manca nell'originale: è l'unico caso in cui l'importazione scrive sull'originale, e solo se lì è vuota. La prima riga e l'ultima colonna (codici) servono all'importazione; un file non UTF-8 viene rifiutato.
 
 ## Lingue
 
