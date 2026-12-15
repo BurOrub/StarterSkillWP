@@ -1,6 +1,6 @@
-# Blocchi del tema (plugin Starter Blocks, in React)
+# Blocchi del tema (plugin Orub Blocks, in React)
 
-Categoria "Starter" nell'inserimento blocchi. I blocchi sono nel plugin **Starter Blocks** (`wp-content/plugins/starter-blocks/`), una cartella per blocco in `blocks/<nome>/` con `block.json`, `fields.json` (elenco dei campi) e `render.php`. Un solo componente React (`src/engine.jsx`) disegna il pannello di ogni blocco dai suoi `fields.json`: matita nella barra del blocco → finestra con schede, ripetitori, foto, gallerie, link, icone; "Avanzate" anche nella colonna a destra. Il blocco compare nel contenuto come `<!-- wp:starter-theme/<nome> {"name":…,"data":{campo:valore,"_campo":"field_key"}} /-->`. Il tema figlio può avere i suoi in `blocks/`.
+Categoria "Starter" nell'inserimento blocchi. I blocchi sono nel plugin **Orub Blocks** (`wp-content/plugins/starter-blocks/`), una cartella per blocco in `blocks/<nome>/` con `block.json`, `fields.json` (elenco dei campi) e `render.php`. Un solo componente React (`src/engine.jsx`) disegna il pannello di ogni blocco dai suoi `fields.json`: matita nella barra del blocco → finestra con schede, ripetitori, foto, gallerie, link, icone; "Avanzate" anche nella colonna a destra. Il blocco compare nel contenuto come `<!-- wp:starter-theme/<nome> {"name":…,"data":{campo:valore,"_campo":"field_key"}} /-->`. Il tema figlio può avere i suoi in `blocks/`.
 
 ## Elenco e campi (`name` dei campi)
 
@@ -58,8 +58,8 @@ L'elenco completo dei blocchi con la descrizione e i nomi dei campi è anche su 
 
 ## Pulsanti dei blocchi
 
-- **Campo `link`**: valore `{title, url, target, icon}`. `icon` assente = freccia predefinita (blocchi vecchi), `''` = nessuna icona, altrimenti il nome nella libreria icone. In render: `starter_link_title( $link )`, `starter_link_attrs()`, `starter_link_icon( $link, $default )` (`inc/block-helpers.php`). Il pannello React mostra testo, indirizzo, apertura e icona; Starter Live ha la stessa finestrella.
-- **Pulsanti nativi di Gutenberg**: attributo `starterIcon` sul blocco `core/button` (plugin: `src/button-icon.jsx`, `inc/button-icon.php`, anteprima in `CSS/gutenberg.css`); Starter Live lo modifica dal sito (`clean_link` con `icon`, `core/button` salva `starterIcon`).
+- **Campo `link`**: valore `{title, url, target, icon}`. `icon` assente = freccia predefinita (blocchi vecchi), `''` = nessuna icona, altrimenti il nome nella libreria icone. In render: `starter_link_title( $link )`, `starter_link_attrs()`, `starter_link_icon( $link, $default )` (`inc/block-helpers.php`). Il pannello React mostra testo, indirizzo, apertura e icona; Orub Live ha la stessa finestrella.
+- **Pulsanti nativi di Gutenberg**: attributo `starterIcon` sul blocco `core/button` (plugin: `src/button-icon.jsx`, `inc/button-icon.php`, anteprima in `CSS/gutenberg.css`); Orub Live lo modifica dal sito (`clean_link` con `icon`, `core/button` salva `starterIcon`).
 
 - Tutti i pulsanti sono `.button`: primario `button` (o `button button--light` nella hero), secondario `button button--outline`, su sfondo colorato `button button--on-accent`. Niente più `pill-button`. L'hover riempie dal basso con `--color-accent-cta` e il testo diventa **nero** (`--color-text`). Il testo del pulsante passa da `starter_flip_text()` (effetto "flip").
 - Doppia CTA nelle hero: `link` + `link_2` dentro `.hero-slider__actions` (flex con gap, a capo su mobile). Il secondo compare solo se compilato; su fondo scuro è outline chiaro (`.hero-slider .button--outline`).

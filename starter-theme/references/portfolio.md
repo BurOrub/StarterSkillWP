@@ -13,7 +13,7 @@ Modulo acceso da **Opzioni → Moduli (CPT) → Portfolio** (`inc/modules.php`; 
 - colonna dati (`.project-meta`, griglia a 2 colonne, **1 colonna sotto i 640px**): *Servizi* (= categorie del progetto, tab `.project-meta__chips`, riga intera), *Agenzia/Agenzie* e *Partner* affiancati, *Visita il progetto* (link testuale con il **dominio** senza www, stesso stile dei nomi agenzia). Nomi in `li.title-h6.project-meta__name` (misura "small" 15px, 4px tra i nomi, nessun sottolineato).
 - **Il nome del cliente è il titolo del progetto** (non esiste più un campo "Cliente"): `starter_portfolio_client_name()`.
 
-**Campi** (plugin Starter Blocks, `meta/portfolio.json`, gruppo "Progetto", due schede):
+**Campi** (plugin Orub Blocks, `meta/portfolio.json`, gruppo "Progetto", due schede):
 - *Dettagli del progetto*: riga con logo del cliente · copertina a tutto schermo · link al progetto online · video di copertina; poi *Testo sotto il titolo*; poi ripetitore *Agenzia di comunicazione o partner* (tipo Agenzia/Partner + campo link "nome e link"; le righe senza tipo sono agenzie).
 - *Progetti correlati*: campo `progetto_correlati` (max 3). Il resto fino a 3 = gli ultimi per data, mai il progetto stesso, mai doppioni (`starter_portfolio_related()`).
 - Nomi meta: `progetto_logo`, `progetto_copertina_full`, `progetto_link`, `progetto_video`, `progetto_testo`, `progetto_agenzie` (sub: `tipo`, `link`), `progetto_correlati`. I vecchi `progetto_cliente`, `progetto_anno`, `progetto_ruoli`, `progetto_output` non sono più letti.
@@ -79,7 +79,7 @@ Un velo disegnato su `<html>` (`html[class*="pt-"]::before/::after`, in `CSS/sta
 - **Regola importante**: nella pagina di arrivo (`pt-in`) il codice NON deve fare `return` prima di registrare il clic sulle card: altrimenti le card "Altri progetti" di quella pagina non animano (bug trovato e risolto). Il tipo di arrivo si legge dal velo (`landMode`), il tipo del clic dalla `meta` della pagina (`mode`).
 - **Caricamento delle pagine** (Opzioni → Generale → Animazioni): `starter_preloader_mode()` = `none | dissolvenza | tendina`, contenuto testo / percentuale / nome del sito / logo, colori sfondo e testo. Stesso velo e stesse classi. Il vecchio "logo a tutto schermo" con GSAP non esiste più (`JS/vendor/gsap.min.js` resta nel tema ma non viene caricato).
 
-## Starter Live (plugin) sulla scheda
+## Orub Live (plugin) sulla scheda
 
 `starter_live_meta_post_types` include `portfolio`; la testata passa da `apply_filters( 'starter_live_post_html', … )` in `single-portfolio.php`. Modificabili dal frontend: titolo, riassunto (`post_excerpt`), testo sotto il titolo (marcatore `fieldnum`), link e nomi delle agenzie, link al progetto, e i blocchi `progetto-*` (compresi i crediti). Non si aggiungono/tolgono righe del ripetitore e non si cambia il Tipo Agenzia/Partner (si usa l'amministrazione).
 

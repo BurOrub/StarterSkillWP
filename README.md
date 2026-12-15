@@ -1,8 +1,8 @@
-# Starter Theme Skill
+# Orub Starter Theme Skill
 
 **English** · [Italiano](#italiano)
 
-A [Claude](https://claude.com) skill for working on [Starter Theme](https://github.com/BurOrub/StarterThemeWP), the classic WordPress theme with React blocks (Starter Blocks plugin) and a *Customize → Options* panel. Once installed, Claude knows how the theme is built, where to work and which rules not to break, so you do not have to explain it at the start of every session.
+A [Claude](https://claude.com) skill for working on [Orub Starter Theme](https://github.com/BurOrub/StarterThemeWP), the classic WordPress theme with React blocks (Orub Blocks plugin) and a *Customize → Options* panel. Once installed, Claude knows how the theme is built, where to work and which rules not to break, so you do not have to explain it at the start of every session.
 
 The skill loads by itself whenever you work on a project based on the theme, or mention things like `starter.css`, `template-parts`, the theme's "Opzioni", or blocks such as `hero-slider`. The skill content is written in Italian.
 
@@ -16,8 +16,8 @@ The skill loads by itself whenever you work on a project based on the theme, or 
 | `references/blocchi.md` | Available blocks and fields, how to create a new one, SEO rules for headings |
 | `references/regole-e-css.md` | Style rules (fonts, colors, animations, responsive) and CSS pitfalls already met |
 | `references/contenuti-shop-form.md` | Sample pages, menus, WooCommerce, Contact Form 7, Flamingo, CookieYes |
-| `references/portfolio.md` | Portfolio module: project page, related projects, projects list block, page transitions and loading, Clone, Starter Live |
-| `references/lingue.md` | Multilingual sites with the Starter Lingue plugin: how translations are stored, languages, right-to-left Arabic, hreflang |
+| `references/portfolio.md` | Portfolio module: project page, related projects, projects list block, page transitions and loading, Clone, Orub Live |
+| `references/lingue.md` | Multilingual sites with the Orub Lingue plugin: how translations are stored, languages, right-to-left Arabic, hreflang |
 | `references/test-build-deploy.md` | Build, local testing, editor check, going online and syncing |
 
 ## Installation
@@ -46,7 +46,7 @@ Commit, then `git tag vX.Y.Z` and `git push origin main vX.Y.Z`. The workflow in
 
 ## Italiano
 
-Una skill di [Claude](https://claude.com) per lavorare su [Starter Theme](https://github.com/BurOrub/StarterThemeWP), il tema WordPress classico con blocchi in React (plugin Starter Blocks) e pannello *Personalizza → Opzioni*. Una volta installata, Claude sa com'è fatto il tema, dove si lavora e quali regole non rompere, senza doverlo spiegare a ogni sessione.
+Una skill di [Claude](https://claude.com) per lavorare su [Orub Starter Theme](https://github.com/BurOrub/StarterThemeWP), il tema WordPress classico con blocchi in React (plugin Orub Blocks) e pannello *Personalizza → Opzioni*. Una volta installata, Claude sa com'è fatto il tema, dove si lavora e quali regole non rompere, senza doverlo spiegare a ogni sessione.
 
 La skill si carica da sola quando lavori su un progetto basato sul tema, o nomini cose come `starter.css`, `template-parts`, le "Opzioni" del tema o blocchi come `hero-slider`.
 
@@ -60,8 +60,8 @@ La skill si carica da sola quando lavori su un progetto basato sul tema, o nomin
 | `references/blocchi.md` | Blocchi disponibili, campi, come crearne uno nuovo, regole SEO dei titoli |
 | `references/regole-e-css.md` | Regole di stile (font, colori, animazioni, responsive), trappole CSS già incontrate |
 | `references/contenuti-shop-form.md` | Pagine di esempio, menu, WooCommerce, Contact Form 7, Flamingo, CookieYes |
-| `references/portfolio.md` | Modulo Portfolio: scheda progetto, correlati, blocco Elenco progetti, transizioni e caricamento, Clona, Starter Live |
-| `references/lingue.md` | Siti in più lingue con il plugin Starter Lingue: come salva le traduzioni, lingue, arabo da destra a sinistra, hreflang |
+| `references/portfolio.md` | Modulo Portfolio: scheda progetto, correlati, blocco Elenco progetti, transizioni e caricamento, Clona, Orub Live |
+| `references/lingue.md` | Siti in più lingue con il plugin Orub Lingue: come salva le traduzioni, lingue, arabo da destra a sinistra, hreflang |
 | `references/test-build-deploy.md` | Build, test in locale, controllo dell'editor, messa online e sincronizzazione |
 
 ### Installazione

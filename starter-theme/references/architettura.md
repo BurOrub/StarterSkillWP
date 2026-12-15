@@ -55,13 +55,13 @@ starter-theme/
 │   ├── media-optimizer.php   Media → Ottimizza immagini (AVIF mancanti, JPG/PNG → WebP), WP-CLI `starter media`
 │   ├── assets-optimizer.php  Unione CSS/JS consecutivi in uploads/starter-cache + minificazione HTML (ob_start su template_redirect)
 │   ├── woocommerce.php, wishlist.php, shop-filters.php, shop-setup.php   Shop
-├── template-parts/           Parti di template (content/, blog/, footer/, portfolio/); i blocchi sono nel plugin Starter Blocks
+├── template-parts/           Parti di template (content/, blog/, footer/, portfolio/); i blocchi sono nel plugin Orub Blocks
 └── woocommerce/              archive-product.php, content-product.php (card)
 ```
 
 ## Funzioni chiave
 
-- I blocchi li registra il plugin Starter Blocks (`inc/engine.php`): una cartella per blocco in `blocks/`, anche dal tema figlio.
+- I blocchi li registra il plugin Orub Blocks (`inc/engine.php`): una cartella per blocco in `blocks/`, anche dal tema figlio.
 - `starter_css_buckets()` decide quali bucket CSS caricare per la pagina; `starter_dist_ready()` usa `CSS/dist` solo se più recente dei sorgenti.
 - `starter_colors_css()`, `starter_typography_css()`, `starter_typography_style_css()` generano il CSS delle opzioni Colori, Tipografia e Stile testi (inline sul foglio del tema). Lo stesso CSS è passato **anche all'editor** con il filtro `block_editor_settings_all`.
 - `starter_body_class_has_hero()` aggiunge `has-hero` (header trasparente sopra la hero) se la pagina inizia con una hero.
@@ -96,4 +96,4 @@ I valori reali dipendono dalle opzioni del sito (inline), non dai default del fi
 
 ## Intestazione di Blog e Shop
 
-`starter_page_header( array( 'live' => array( 'post' => ID, 'title' => true ) ) )` rende occhiello (meta `starter_eyebrow` della pagina) e titolo modificabili dal frontend con il plugin Starter Live tramite `starter_live_attrs()`; senza plugin non cambia nulla. Il testo introduttivo è il contenuto della pagina Blog / Shop (blocchi).
+`starter_page_header( array( 'live' => array( 'post' => ID, 'title' => true ) ) )` rende occhiello (meta `starter_eyebrow` della pagina) e titolo modificabili dal frontend con il plugin Orub Live tramite `starter_live_attrs()`; senza plugin non cambia nulla. Il testo introduttivo è il contenuto della pagina Blog / Shop (blocchi).
