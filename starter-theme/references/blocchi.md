@@ -29,6 +29,7 @@ Categoria "Starter" nell'inserimento blocchi. I blocchi sono nel plugin **Orub B
 | `progetto-crediti` | titolo, voci (ruolo, nome, **link** facoltativo al sito del collaboratore) — schede del Portfolio |
 | `progetto-testata` | Solo anteprima nell'editor (non inseribile, bloccato, non si salva): mostra copertina, titolo e dati del progetto presi dai dettagli — schede del Portfolio |
 | `recensioni` | occhiello, titolo, link, voci (nome, testo, data), video |
+| `elenco-sfondo` | Nomi grandi uno sotto l'altro: la voce attiva cambia lo sfondo con la copertina o il video. tipo (Portfolio, Immobili, Articoli, ogni CPT pubblico), quali (tutti, per categoria, a mano), numero, ordine, immagine_riserva, link; titolo_tag e titolo_dimensione, colori, maiuscolo, etichetta; sottotitolo_mostra con tag e dimensione; animazione (dissolvenza, tendina, segui), velo, altezza, allineamento, lineetta. Sfondo iniziale (nessuna voce accesa): sfondo_iniziale colore (della palette, senza velo) o immagine; mai la copertina di una voce. Sotto il nome: etichetta (categoria, zona…) sempre visibile o solo al passaggio (etichetta_mostra), con la descrizione di fianco su una riga. Con il mouse la voce si accende solo sul testo e uscendo si torna allo stato iniziale; il posto del sottotitolo è sempre riservato (l'elenco non si muove mai). In cima alla pagina vale come hero e stampa un H1 nascosto |
 | `ultimi-articoli` | occhiello, titolo, testo, link, categoria, numero |
 | `prodotti-in-evidenza` | occhiello, titolo, testo, link, sorgente (`evidenza/venduti/recenti/categoria/scelti`), categoria, prodotti, numero |
 | `instagram` | occhiello, titolo, account, link, foto |
@@ -70,6 +71,13 @@ Il generatore scrive anche blocchi core (Gruppo, Intestazione, Paragrafo, Pulsan
 
 ## Tag HTML di occhiello e titolo (SEO)
 Ogni modulo con "Occhiello" e/o "Titolo" ha, subito sotto, i selettori **Tag HTML dell'occhiello** e **Tag HTML del titolo**: Automatico (default), H1–H6, span, p. "Automatico" lascia la gerarchia calcolata dal tema (`starter_section_heading_tags()`), quindi i contenuti esistenti non cambiano. I selettori sono due campi `occhiello_tag` e `titolo_tag` (select, scelte da `starter_heading_tag_choices()`) da mettere in `fields.json` subito dopo occhiello e titolo; nel render si usa `starter_heading_tag( 'occhiello'|'titolo', $tag_automatico )` o `starter_section_heading_tags()`.
+
+## Dimensione dei titoli: regola per i blocchi nuovi
+**Regola fissa (Denis, 2026-12-18): ogni titolo o sottotitolo di un blocco nuovo ha sempre DUE campi, uno accanto all'altro:**
+1. **Tag HTML** (`*_tag`): Automatico, H1–H6, span, p. Nel render `starter_pick_tag( starter_bf( 'x_tag' ), 'h2' )`.
+2. **Dimensione** (`*_dimensione`): solo le misure già presenti nel tema (Titolo grande, Titolo 1–6, XXL, XL, Grande, Media, Piccola). Le `choices` si copiano da `titolo_dimensione` di `blocks/elenco-sfondo/fields.json`; nel render la classe la dà `starter_font_size_class( $valore )`.
+
+Tag e dimensione sono indipendenti (un H3 può essere grande come un H1). **Mai** creare misure nuove, `font-size` nel CSS del blocco o campi in px. Se un blocco nasce senza questi due campi non è finito.
 
 ## Contatti
 Il blocco ha il suo elenco **Recapiti** (icona + testo; email e numeri diventano link da soli). Se è vuoto usa i recapiti di Opzioni → Footer.
