@@ -22,6 +22,7 @@ Categoria "Starter" nell'inserimento blocchi. I blocchi sono nel plugin **Orub B
 | `team` | occhiello, titolo, testo, voci (foto, nome, ruolo, bio) |
 | `progetti` | Elenco dei progetti del Portfolio: visualizzazioni `classica` / `masonry` / `blocchi` (3 schemi) / `sfalsata` / `elenco` (3 versioni) / `vetrina` / `slider` (4 versioni) / `carosello` (3 versioni), con schede Layout, Titolo, Categorie, Filtri, Animazioni, Avanzate; i campi si mostrano per visualizzazione. Dettagli in `references/portfolio.md` |
 | `elenco-immobili` (Immobili — Elenco) | occhiello, titolo, testo (intestazione di pagina + filtri e griglia) — modulo Immobili |
+| `immobili-mappa` (Immobili — Mappa) | occhiello, titolo (tag e dimensione), testo, link; filtro (contratto, tipologia, stato_lavori, zona, nessuno), tendina_zona/tipologia/stato_lavori/contratto, stile (chiara, colorata, scura), altezza, larghezza, raggruppa, colore_1…4 — modulo Immobili; servono i campi `posizione` ("lat,lng") e `posizione_tipo` (punto, zona) negli immobili |
 | `immobili-in-evidenza` (Immobili — In evidenza) | occhiello, titolo, testo, link — 3 immobili con Evidenza "In evidenza home" — modulo Immobili |
 | `immobili-hero-home` (Immobili — Hero home) | occhiello, titolo, testo, cta_primaria, cta_secondaria — immobile con Evidenza "Hero home" — modulo Immobili |
 | `progetto-testo` | occhiello, titolo, testo (paragrafi separati da riga vuota), disposizione (`affiancato`/`centrato`) — schede del Portfolio |
